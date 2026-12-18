@@ -412,7 +412,7 @@ export function listenWithFallback(server, preferredPort = PORT, host = "127.0.0
 const isMain = Boolean(process.argv[1]) && pathsEqual(path.resolve(process.argv[1]), fileURLToPath(import.meta.url));
 if (isMain) {
   const server = createStudioServer();
-  listenWithFallback(server, PORT, "127.0.0.1").then(({ port: actualPort, preferredPort, fallbackFrom }) => {
+  listenWithFallback(server, PORT, "0.0.0.0").then(({ port: actualPort, preferredPort, fallbackFrom }) => {
     if (fallbackFrom && actualPort !== preferredPort) {
       const reason = fallbackFrom.code === "EACCES"
         ? "被系统保留 (EACCES，常见于 Windows WSL2/Hyper-V/Docker 排除端口段)"
